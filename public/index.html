@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mawimbi | Airtime and data, made easy</title>
+<meta name="theme-color" content="#0f2f33">
+<meta name="description" content="Top up airtime or buy data bundles with M-Pesa in a few clear steps.">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f2f33;--bg2:#2a3d27;--teal:#1f4a5c;--sun:#ffc928;--mist:#dfe8d6;--ink:#10262a;--ok:#18b37a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;color:#fff;background:var(--teal);padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.top{background:linear-gradient(100deg,#243a1f,#4a4a38);border-bottom:1px solid #ffffff22;position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;justify-content:space-between;max-width:1400px;margin:auto;padding:16px 5vw}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo b{display:block;font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.logo small{display:block;font-size:10px;letter-spacing:.2em;font-weight:800;opacity:.8;margin-top:5px}
+nav{display:flex;gap:34px;font-weight:600;font-size:16px}
+nav a{text-decoration:none}nav a:hover{color:var(--sun)}
+.burger{display:none;background:none;border:1px solid #fff5;border-radius:10px;color:#fff;padding:9px 12px;font:600 15px inherit}
+.hero{background:radial-gradient(900px 600px at 15% 20%,#3b4a2a,transparent 70%),linear-gradient(120deg,#1f3a22,#4d4d3a 90%);position:relative;overflow:hidden}
+.hero-in{max-width:1400px;margin:auto;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;padding:9vh 5vw 8vh;gap:3vw;min-height:78vh}
+.eyebrow{display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.eyebrow i{width:11px;height:11px;border-radius:50%;background:#7fa4b8}
+h1{font-size:clamp(46px,7.4vw,108px);line-height:.98;letter-spacing:-.065em;font-weight:800;margin:30px 0 26px}
+h1 span{display:block;color:var(--mist)}
+.lead{max-width:34em;font-size:18px;color:#e9efe3;margin:0 0 34px}
+.ctas{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:17px 26px;border-radius:12px;font:800 18px inherit;text-decoration:none;border:1.5px solid #ffffff55;color:#fff;background:transparent;cursor:pointer}
+.btn:hover{background:#ffffff14}
+.btn.y{background:var(--sun);color:#2a2200;border-color:var(--sun)}.btn.y:hover{background:#ffd54d}
+.checks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:30px;font-size:15px}
+.checks b{font-weight:800}
+.stage{position:relative;display:grid;place-items:center;min-height:520px}
+.ring{position:absolute;border-radius:50%;border:1.5px solid #ffffff1a;aspect-ratio:1}
+.ring:nth-child(1){width:112%}.ring:nth-child(2){width:84%}.ring:nth-child(3){width:58%;background:#ffffff08}
+.phone{position:relative;width:min(300px,64vw);aspect-ratio:9/17;background:#232b33;border:10px solid #5b7388;border-radius:42px;transform:rotate(8deg);padding:16px;box-shadow:0 30px 80px #0008}
+.phone::before{content:"";display:block;width:90px;height:16px;background:#14181d;border-radius:12px;margin:0 auto 12px}
+.screen{background:#f4f6f3;border-radius:26px;height:calc(100% - 28px);padding:16px;color:#10262a;overflow:hidden}
+.screen small{font-size:11px;color:#6a7a7e;font-weight:600}
+.screen h3{margin:4px 0 12px;font-size:22px;letter-spacing:-.03em}
+.mini{background:#fff;border:1px solid #e3e8e2;border-radius:14px;padding:12px;margin-bottom:12px}
+.mini span{font-size:12px;font-weight:800}.mini strong{display:block;font-size:26px;letter-spacing:-.04em}
+.mini em{font-style:normal;display:block;font-size:22px;font-weight:800;letter-spacing:-.03em}
+.chip{position:absolute;display:flex;align-items:center;gap:9px;background:#1c3a36;border:1px solid #ffffff33;border-radius:14px;padding:10px 16px;font-size:13px;font-weight:800;box-shadow:0 10px 30px #0006}
+.chip i{width:11px;height:11px;border-radius:50%;background:#fff}
+.chip.a{left:0;top:30%}.chip.b{right:-2%;bottom:18%}
+.journey{background:var(--teal);padding:11vh 5vw}
+.wrap{max-width:1400px;margin:auto}
+.kicker{font-size:13px;letter-spacing:.2em;font-weight:800;text-transform:uppercase}
+h2{font-size:clamp(34px,5vw,64px);letter-spacing:-.05em;line-height:1.02;margin:16px 0 0;font-weight:800;max-width:15em}
+.cols{display:grid;grid-template-columns:1fr 440px;gap:5vw;margin-top:56px;align-items:start}
+.steps{display:grid;gap:26px}
+.steps div{display:grid;grid-template-columns:52px 1fr;gap:18px}
+.steps b{width:52px;height:52px;border-radius:50%;background:var(--sun);color:#2a2200;display:grid;place-items:center;font-size:20px}
+.steps h3{margin:0 0 4px;font-size:21px;letter-spacing:-.02em}.steps p{margin:0;color:#cfdde2;font-size:16px}
+.card{background:#f4f6f3;color:var(--ink);border-radius:22px;padding:26px;box-shadow:0 30px 70px -20px #0009;scroll-margin-top:90px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#dfe6e3;border-radius:12px;padding:4px;margin-bottom:20px}
+.tabs button{border:0;background:none;padding:11px;border-radius:9px;font:800 15px inherit;color:#4a5a5e;cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 2px 6px #0002}
+.card h3{margin:0 0 4px;font-size:25px;letter-spacing:-.04em}
+.sub{margin:0 0 16px;color:#52656a;font-size:15px}
+label{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
+input{width:100%;font:800 20px inherit;padding:14px;border:2px solid #c6d2cf;border-radius:12px;background:#fff;color:var(--ink)}
+input:focus{border-color:#1f6f7a;outline:none}
+.go{width:100%;margin-top:18px;padding:16px;border:0;border-radius:12px;background:var(--sun);color:#2a2200;font:800 18px inherit;cursor:pointer}
+.go:hover{background:#ffd54d}.go:disabled{opacity:.5;cursor:wait}
+.lnk{background:none;border:0;color:#1f6f7a;font:800 15px inherit;margin-top:12px;cursor:pointer;padding:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.grid button{padding:14px 8px;border:2px solid #c6d2cf;background:#fff;border-radius:12px;font:800 17px inherit;color:var(--ink);cursor:pointer;text-align:center}
+.grid button small{display:block;font-weight:600;font-size:12px;color:#52656a}
+.grid button[aria-pressed=true]{border-color:#1f6f7a;background:#1f4a5c;color:#fff}.grid button[aria-pressed=true] small{color:#cfe}
+.err{color:#b3123f;font-weight:800;font-size:15px;min-height:22px;margin:10px 0 0}
+.hide{display:none!important}
+.dots{display:flex;gap:6px;margin-bottom:16px}.dots b{height:5px;flex:1;border-radius:9px;background:#c6d2cf}.dots b.on{background:#1f6f7a}
+.rc{border-top:2px dashed #b5c3c0;margin-top:14px;padding-top:12px}.rc div{display:flex;justify-content:space-between;padding:4px 0}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin-bottom:14px;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0)}}
+.spin{width:44px;height:44px;border:5px solid #c6d2cf;border-top-color:#1f6f7a;border-radius:50%;animation:rot 1s linear infinite;margin:6px 0 16px}
+@keyframes rot{to{transform:rotate(360deg)}}
+footer{background:#0b2226;padding:30px 5vw;font-size:14px;color:#b9cbcf}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:920px){
+ .burger{display:block}
+ nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:#243a1f;padding:8px 5vw 16px;border-bottom:1px solid #fff2}
+ nav.open{display:flex}nav a{padding:14px 0;border-bottom:1px solid #ffffff1a}
+ .hero-in{grid-template-columns:1fr;min-height:0;padding-top:6vh}
+ .stage{min-height:440px;margin-top:20px}.chip.a{left:2%}.chip.b{right:2%}
+ .cols{grid-template-columns:1fr}.card{order:-1}
+ .btn{flex:1 1 100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="logo" href="/" aria-label="Mawimbi home">
+    <svg width="46" height="38" viewBox="0 0 46 38" fill="none" stroke-linecap="round" stroke-width="5" aria-hidden="true"><path d="M3 11c6-7 11 7 17 0s11 7 17 0" stroke="#ffc928"/><path d="M3 21c6-7 11 7 17 0s11 7 17 0" stroke="#3fd0b0"/><path d="M3 31c6-7 11 7 17 0s11 7 17 0" stroke="#7fb8ff"/></svg>
+    <span><b>MAWIMBI</b><small>AIRTIME, MADE EASY</small></span></a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav"><a href="#buy" data-tab="airtime">Buy Airtime</a><a href="#buy" data-tab="data">Data Bundles</a><a href="#how">How It Works</a><a href="mailto:help@mawimbi.co.ke">Help Center</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="hero-in">
+  <div>
+    <div class="eyebrow"><i></i>Airtime made simple</div>
+    <h1>Ride the wave.<span>Stay online.</span></h1>
+    <p class="lead">Top up your phone in a few clear steps. Confirm your number, approve the secure M-Pesa prompt, and get an instant receipt.</p>
+    <div class="ctas">
+      <a class="btn y" href="#buy" data-tab="airtime">Buy airtime now &rarr;</a>
+      <a class="btn" href="#how">See how it works</a>
+      <a class="btn" href="#buy" data-tab="data">Buy Data Bundles</a>
+    </div>
+    <div class="checks"><span>&#10003; Clear pricing</span><span>&middot;</span><b>&#10003; Secure M-Pesa checkout</b><span>&middot;</span><span>&#10003; Helpful support</span></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+    <div class="chip a"><i></i>Number verified</div>
+    <div class="phone"><div class="screen">
+      <small>MAWIMBI &middot; RECEIPT</small><h3>Airtime sent</h3>
+      <div class="mini"><span>Safaricom airtime</span><strong>KES 500</strong></div>
+      <div class="mini"><span>Payment confirmed</span><div style="font-size:26px;color:#18b37a;margin:4px 0">&#10003;</div><em>Complete</em></div>
+    </div></div>
+    <div class="chip b"><i></i>Protected with OTP</div>
+  </div>
+</div></section>
+
+<section class="journey" id="how"><div class="wrap">
+  <div class="kicker">A simple, secure journey</div>
+  <h2>From top-up to receipt, without the hassle.</h2>
+  <div class="cols">
+    <div class="steps">
+      <div><b>1</b><span><h3>Confirm your number</h3><p>We text a one-time code so nobody can buy on your line.</p></span></div>
+      <div><b>2</b><span><h3>Choose airtime or data</h3><p>Any amount from KES 10 to 5,000, or a ready-made data bundle.</p></span></div>
+      <div><b>3</b><span><h3>Approve the M-Pesa prompt</h3><p>A prompt appears on your phone. Enter your PIN and you're done.</p></span></div>
+      <div><b>4</b><span><h3>Get your receipt</h3><p>Airtime arrives in seconds with an M-Pesa reference to keep.</p></span></div>
+    </div>
+
+    <div class="card" id="buy" aria-live="polite">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="t-airtime" aria-selected="true">Airtime</button>
+        <button role="tab" id="t-data" aria-selected="false">Data bundles</button>
+      </div>
+      <div class="dots"><b class="on"></b><b></b><b></b><b></b></div>
+
+      <div id="s1">
+        <h3>Your number</h3><p class="sub">We'll text a 6-digit code to confirm it's you.</p>
+        <label for="phone">M-Pesa phone number</label>
+        <input id="phone" type="tel" inputmode="tel" placeholder="0712 345 678" autocomplete="tel">
+        <button class="go" id="b1">Send code</button>
+      </div>
+      <div id="s2" class="hide">
+        <h3>Enter your code</h3><p class="sub" id="sent"></p>
+        <label for="otp">6-digit code</label>
+        <input id="otp" type="text" inputmode="numeric" maxlength="6" placeholder="------" autocomplete="one-time-code">
+        <button class="go" id="b2">Verify</button>
+        <button class="lnk" id="back">Use a different number</button>
+      </div>
+      <div id="s3" class="hide">
+        <div id="pa"><h3>Pick an amount</h3><p class="sub">Pay with M-Pesa. No fees added.</p>
+          <div class="grid" id="amts"></div>
+          <label for="amt">Or type your own (KES 10 - 5,000)</label>
+          <input id="amt" type="tel" inputmode="numeric" placeholder="e.g. 250"></div>
+        <div id="pd" class="hide"><h3>Pick a bundle</h3><p class="sub">Data goes straight to the number below.</p><div class="grid" id="bnd"></div></div>
+        <label for="rcp">Send to</label>
+        <input id="rcp" type="tel" inputmode="tel" placeholder="Same number">
+        <button class="go" id="b3">Pay with M-Pesa</button>
+      </div>
+      <div id="s4" class="hide"></div>
+      <p class="err" id="err" role="alert"></p>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>&copy; <span id="yr"></span> Mawimbi. Airtime and data delivered by licensed partners.</span><span>help@mawimbi.co.ke</span></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const api=async(u,b)=>{const r=await fetch(u,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{});const j=await r.json();if(!r.ok)throw new Error(j.error||'Something went wrong.');return j};
+let phone,token,amount=0,bundleId=null,mode='airtime';
+$('yr').textContent=new Date().getFullYear();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+$('burger').onclick=()=>{const o=$('nav').classList.toggle('open');$('burger').setAttribute('aria-expanded',o)};
+const show=n=>{[1,2,3,4].forEach(i=>$('s'+i).classList.toggle('hide',i!==n));document.querySelectorAll('.dots b').forEach((d,i)=>d.classList.toggle('on',i<n));$('err').textContent=''};
+const busy=(b,on,t)=>{b.disabled=on;if(t)b.textContent=t};
+const fail=e=>$('err').textContent=e.message;
+function setMode(m){mode=m;amount=0;bundleId=null;
+ $('t-airtime').setAttribute('aria-selected',m==='airtime');$('t-data').setAttribute('aria-selected',m==='data');
+ $('pa').classList.toggle('hide',m!=='airtime');$('pd').classList.toggle('hide',m!=='data');
+ document.querySelectorAll('.grid button').forEach(x=>x.setAttribute('aria-pressed','false'))}
+$('t-airtime').onclick=()=>setMode('airtime');$('t-data').onclick=()=>setMode('data');
+document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',()=>{setMode(a.dataset.tab);$('nav').classList.remove('open')}));
+
+[50,100,200,500,1000,2000].forEach(v=>{const b=document.createElement('button');b.textContent='KES '+v;b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{amount=v;$('amt').value='';document.querySelectorAll('#amts button').forEach(x=>x.setAttribute('aria-pressed',x===b))};$('amts').append(b)});
+$('amt').oninput=()=>{amount=+$('amt').value||0;document.querySelectorAll('#amts button').forEach(x=>x.setAttribute('aria-pressed','false'))};
+api('/api/bundles').then(list=>list.forEach(x=>{const b=document.createElement('button');b.innerHTML=x.label+'<small>'+x.note+' &middot; KES '+x.price+'</small>';b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{bundleId=x.id;amount=x.price;document.querySelectorAll('#bnd button').forEach(y=>y.setAttribute('aria-pressed',y===b))};$('bnd').append(b)})).catch(()=>{});
+
+$('b1').onclick=async()=>{busy($('b1'),true,'Sending...');try{const j=await api('/api/otp/send',{phone:$('phone').value});phone=j.phone;$('sent').textContent='Sent to 0'+phone.slice(3)+'.'+(j.devCode?' (Demo code: '+j.devCode+')':'');show(2);$('otp').focus()}catch(e){fail(e)}busy($('b1'),false,'Send code')};
+$('back').onclick=()=>show(1);
+$('b2').onclick=async()=>{busy($('b2'),true,'Checking...');try{const j=await api('/api/otp/verify',{phone,code:$('otp').value});token=j.token;show(3)}catch(e){fail(e)}busy($('b2'),false,'Verify')};
+$('b3').onclick=async()=>{
+ if(mode==='data'&&!bundleId)return $('err').textContent='Pick a bundle first.';
+ if(mode==='airtime'&&(amount<10||amount>5000))return $('err').textContent='Choose an amount between KES 10 and 5,000.';
+ busy($('b3'),true,'Sending prompt...');
+ try{const j=await api('/api/checkout',{token,amount,bundleId:mode==='data'?bundleId:undefined,recipient:$('rcp').value});
+  $('s4').innerHTML='<div class="spin"></div><h3>Check your phone</h3><p class="sub">Approve the M-Pesa prompt for KES '+amount.toLocaleString()+' and enter your PIN.</p>';show(4);poll(j.orderId);
+ }catch(e){fail(e)}busy($('b3'),false,'Pay with M-Pesa')};
+async function poll(id,n=0){
+ if(n>40){$('s4').innerHTML='<h3>Still waiting</h3><p class="sub">We have not seen your payment yet. If M-Pesa charged you, email help@mawimbi.co.ke with order '+id.slice(0,8)+'.</p>';return}
+ try{const o=await api('/api/order/'+id);
+  if(o.status==='complete')return done(o);
+  if(o.status==='failed'){$('s4').innerHTML='<h3>Payment not completed</h3><p class="sub">'+(o.reason||'The M-Pesa prompt was cancelled or timed out.')+' You were not charged.</p><button class="go" onclick="show(3)">Try again</button>';return}
+  if(o.status==='paid_airtime_failed'){$('s4').innerHTML='<h3>Payment received</h3><p class="sub">Delivery is delayed. Email help@mawimbi.co.ke with M-Pesa code '+(o.mpesaReceipt||id.slice(0,8))+' and we will fix it.</p>';return}
+ }catch{}
+ setTimeout(()=>poll(id,n+1),3000)}
+function done(o){$('s4').innerHTML='<div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><h3>'+o.item+' sent</h3><p class="sub">It should show on the phone now.</p><div class="rc"><div><span>Amount</span><b>KES '+o.amount.toLocaleString()+'</b></div><div><span>To</span><b>0'+o.recipient.slice(3)+'</b></div><div><span>M-Pesa ref</span><b>'+(o.mpesaReceipt||'-')+'</b></div></div><button class="go" onclick="location.reload()">Buy more</button>'}
+</script>
+</body>
+</html>
